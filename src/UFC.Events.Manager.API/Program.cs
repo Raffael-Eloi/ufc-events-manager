@@ -4,6 +4,7 @@ using UFC.Events.Manager.API.Database.Contexts;
 using UFC.Events.Manager.API.Endpoints;
 using UFC.Events.Manager.API.Features.Emails.AddSubscribers;
 using UFC.Events.Manager.API.Features.Emails.GetSubscribers;
+using UFC.Events.Manager.API.Features.Emails.SubscribeToUfcEvents;
 using UFC.Events.Manager.API.Features.Emails.ValidateEmail;
 using UFC.Events.Manager.API.Features.UFCEvents.CreateEvents;
 using UFC.Events.Manager.API.Features.UFCEvents.EventsCoordinator;
@@ -25,6 +26,8 @@ builder.Services.AddScoped<IGetSubscribers, GetSubscribers>();
 builder.Services.AddScoped<IAddSubscribers, AddSubscribers>();
 builder.Services.AddScoped<IValidateEmail, ValidateEmail>();
 builder.Services.AddScoped<IUfcEventsSender, UfcEventsSender>();
+builder.Services.AddScoped<ISubscribeToUfcEvents, SubscribeToUfcEvents>();
+builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddScoped<IEventSenderRepo, EventSenderRepo>();
 builder.Services.AddScoped<IUfcEventRepo, UfcEventRepo>();
