@@ -10,7 +10,7 @@ public sealed class UFCFight
 
     public required string WeightClass { get; init; }
     
-    public required UFCCardSegment CardSegment { get; init; }
+    public UFCCardSegment? CardSegment { get; init; }
 
     public string Title() => $"{RedFighter} x {BlueFighter} - {WeightClass}";
 

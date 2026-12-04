@@ -58,8 +58,8 @@ public sealed class UFCEvent
         return header + string.Concat(sections);
     }
 
-    private IEnumerable<IGrouping<UFCCardSegment, UFCFight>> FightsBySegment() =>
-        Fights.GroupBy(fight => fight.CardSegment).OrderBy(segment => segment.Key);
+    private IEnumerable<IGrouping<UFCCardSegment?, UFCFight>> FightsBySegment() =>
+        Fights.GroupBy(fight => fight.CardSegment).OrderBy(segment => segment.Key ?? (UFCCardSegment)int.MaxValue);
 
     private static string Encode(string text) => WebUtility.HtmlEncode(text);
 }

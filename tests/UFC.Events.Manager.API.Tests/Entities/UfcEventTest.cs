@@ -123,6 +123,20 @@ public class UfcEventTest
         Assert.That(html, Does.Contain("&lt;b&gt;McGregor&lt;/b&gt;"));
     }
 
+    [Test]
+    public void GivenUfcEvent_WhenFightHasNoCardSegment_ThenItShouldBeListedLastAsUnknown()
+    {
+        // Arrange
+        UFCEvent ufcEvent = EventWithFights();
+        ufcEvent.Fights.Add(new UFCFight { RedFighter = "Lopes", BlueFighter = "Ortega", WeightClass = "Featherweight", CardSegment = null });
+        
+        // Act
+        string html = ufcEvent.HtmlDescription();
+
+        // Assert
+        Assert.That(html, Does.EndWith("<h3>Unknown</h3><ul><li>Lopes x Ortega - Featherweight</li></ul>"));
+    }
+
     private static UFCEvent EventWithFights(string redFighter = "McGregor") => new()
     {
         Name = "MCGREGOR x HOLLOWAY",
