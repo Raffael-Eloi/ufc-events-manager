@@ -25,6 +25,6 @@ public sealed class UFCFight
         if (CardSegment == UFCCardSegment.EarlyPrelims)
             return "Early Prelims";
 
-        return "Unknown";
+        return "Fight Night";
     }
 }

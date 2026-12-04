@@ -124,7 +124,7 @@ public class UfcEventTest
     }
 
     [Test]
-    public void GivenUfcEvent_WhenFightHasNoCardSegment_ThenItShouldBeListedLastAsUnknown()
+    public void GivenUfcEvent_WhenFightHasNoCardSegment_ThenItShouldBeListedLastAsFightNight()
     {
         // Arrange
         UFCEvent ufcEvent = EventWithFights();
@@ -134,7 +134,7 @@ public class UfcEventTest
         string html = ufcEvent.HtmlDescription();
 
         // Assert
-        Assert.That(html, Does.EndWith("<h3>Unknown</h3><ul><li>Lopes x Ortega - Featherweight</li></ul>"));
+        Assert.That(html, Does.EndWith("<h3>Fight Night</h3><ul><li>Lopes x Ortega - Featherweight</li></ul>"));
     }
 
     private static UFCEvent EventWithFights(string redFighter = "McGregor") => new()
