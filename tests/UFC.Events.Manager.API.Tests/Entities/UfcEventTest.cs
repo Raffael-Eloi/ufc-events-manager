@@ -77,4 +77,68 @@ public class UfcEventTest
             $"{numberedEvent.Arena}, {numberedEvent.City}, {numberedEvent.Country}. Prelims start at {numberedEvent.PreliminaryCardStartTime:t}, Main Card at {numberedEvent.MainCardStartTime:t}.";
         Assert.That(description, Is.EqualTo(expectedDescription));
     }
+    
+    [Test]
+    public void GivenUfcEvent_WhenHaveFights_ThenTheDescriptionShouldListThemBySegment()
+    {
+        // Arrange
+        UFCEvent ufcEvent = EventWithFights();
+        
+        // Act
+        string description = ufcEvent.Description();
+
+        // Assert
+        Assert.That(description, Does.EndWith(
+            "\n\nMain Card\nMcGregor x Holloway - Welterweight" +
+            "\n\nPrelims\nSmith x Jones - Lightweight" +
+            "\n\nEarly Prelims\nSilva x Costa - Flyweight"));
+    }
+    
+    [Test]
+    public void GivenUfcEvent_WhenHaveFights_ThenTheHtmlDescriptionShouldListThemBySegment()
+    {
+        // Arrange
+        UFCEvent ufcEvent = EventWithFights();
+        
+        // Act
+        string html = ufcEvent.HtmlDescription();
+
+        // Assert
+        Assert.That(html, Does.EndWith(
+            "<h3>Main Card</h3><ul><li>McGregor x Holloway - Welterweight</li></ul>" +
+            "<h3>Prelims</h3><ul><li>Smith x Jones - Lightweight</li></ul>" +
+            "<h3>Early Prelims</h3><ul><li>Silva x Costa - Flyweight</li></ul>"));
+    }
+    
+    [Test]
+    public void GivenUfcEvent_WhenTextContainsHtmlCharacters_ThenTheHtmlDescriptionShouldEncodeThem()
+    {
+        // Arrange
+        UFCEvent ufcEvent = EventWithFights(redFighter: "<b>McGregor</b>");
+        
+        // Act
+        string html = ufcEvent.HtmlDescription();
+
+        // Assert
+        Assert.That(html, Does.Contain("&lt;b&gt;McGregor&lt;/b&gt;"));
+    }
+
+    private static UFCEvent EventWithFights(string redFighter = "McGregor") => new()
+    {
+        Name = "MCGREGOR x HOLLOWAY",
+        Type = UFCEventType.NumberedEvent,
+        Number = 329,
+        Date = new DateOnly(2026, 07, 11),
+        City = "Las Vegas",
+        Arena = "T-Mobile Arena",
+        Country = "United States",
+        PreliminaryCardStartTime = new DateTime(2026, 07, 11, 18, 0, 0, DateTimeKind.Utc),
+        MainCardStartTime = new DateTime(2026, 07, 11, 22, 0, 0, DateTimeKind.Utc),
+        Fights =
+        [
+            new UFCFight { RedFighter = "Silva", BlueFighter = "Costa", WeightClass = "Flyweight", CardSegment = UFCCardSegment.EarlyPrelims },
+            new UFCFight { RedFighter = "Smith", BlueFighter = "Jones", WeightClass = "Lightweight", CardSegment = UFCCardSegment.Prelims },
+            new UFCFight { RedFighter = redFighter, BlueFighter = "Holloway", WeightClass = "Welterweight", CardSegment = UFCCardSegment.MainCard }
+        ]
+    };
 }

@@ -35,7 +35,8 @@ public sealed class EventSenderRepo : IEventSenderRepo
             using MailMessage message = new(username, email)
             {
                 Subject = calendarEvent.Title,
-                Body = calendarEvent.Description
+                Body = calendarEvent.HtmlBody,
+                IsBodyHtml = true
             };
 
             using MemoryStream stream = new(Encoding.UTF8.GetBytes(ics));

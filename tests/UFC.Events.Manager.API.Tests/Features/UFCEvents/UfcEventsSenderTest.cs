@@ -78,6 +78,7 @@ internal class UfcEventsSenderTest
             .Verify(repo => repo.CreateCalendarEventAsync(It.Is<CalendarEvent>(calendarEvent => 
                     calendarEvent.Title == event1.Title() &&
                     calendarEvent.Description == event1.Description() &&
+                    calendarEvent.HtmlBody == event1.HtmlDescription() &&
                     calendarEvent.StartTime == event1.PreliminaryCardStartTime &&
                     calendarEvent.EndTime == event1.MainCardStartTime + TimeSpan.FromHours(3) &&
                     calendarEvent.SendTo.Contains(subscriber1.Email) &&
@@ -88,6 +89,7 @@ internal class UfcEventsSenderTest
             .Verify(repo => repo.CreateCalendarEventAsync(It.Is<CalendarEvent>(calendarEvent => 
                     calendarEvent.Title == event2.Title() &&
                     calendarEvent.Description == event2.Description() &&
+                    calendarEvent.HtmlBody == event2.HtmlDescription() &&
                     calendarEvent.StartTime == event2.PreliminaryCardStartTime &&
                     calendarEvent.EndTime == event2.MainCardStartTime + TimeSpan.FromHours(3) &&
                     calendarEvent.SendTo.Contains(subscriber1.Email) &&

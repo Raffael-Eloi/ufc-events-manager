@@ -27,6 +27,8 @@ public sealed class UfcEventDbContext : DbContext
             entity.Property(x => x.PreliminaryCardStartTime).IsRequired();
             entity.Property(x => x.MainCardStartTime).IsRequired();
             
+            entity.ComplexCollection(x => x.Fights, fights => fights.ToJson());
+            
             entity.HasIndex(x => x.Name).IsUnique();
         });
     }

@@ -20,6 +20,7 @@ public sealed class UfcEventsSender : IUfcEventsSender
         {
             Title = ufcEvent.Title(),
             Description = ufcEvent.Description(),
+            HtmlBody = ufcEvent.HtmlDescription(),
             StartTime = ufcEvent.PreliminaryCardStartTime,
             EndTime = ufcEvent.MainCardStartTime + TimeSpan.FromHours(3),
             SendTo = subscriberEmails
